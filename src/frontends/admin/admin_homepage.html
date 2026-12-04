@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventFinder - Admin Dashboard</title>
+    <link rel="stylesheet" href="../../css/homepage.css">
+    <link rel="stylesheet" href="../../css/modal.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>KCC EventFinder - Admin</h2>
+            </div>
+            <div class="nav-buttons">
+                <div class="profile-dropdown">
+                    <button class="btn-profile" id="profileBtn" onclick="toggleProfileMenu()">
+                        <img id="userProfilePic"
+                            src="../../uploads/profile_photos/default.jpg"
+                            alt="Profile"
+                            style="width:40px; height:40px; object-fit:cover; border-radius:50%; border:none;">
+                    </button>
+                    <div id="profileMenu" class="dropdown-menu">
+                        <a href="#" onclick="goToProfile()"><span>👤</span> Profile</a>
+                        <a href="#" onclick="toggleAppearance()"><span>🎨</span> Appearance</a>
+                        <div id="themeOptions" class="theme-options" style="display:none;">
+                            <a href="#" onclick="setTheme('light')">☀️ Light</a>
+                            <a href="#" onclick="setTheme('dark')">🌙 Dark</a>
+                        </div>
+                        <hr>
+                        <a href="#" onclick="logout()"><span>🚪</span> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="header">
+        <div class="header-content">
+            <h1>Event Finder</h1>
+            <p>Admin Control Panel</p>
+            <p>by Alisha Bhavishek Riya</p>
+        </div>
+    </section>
+
+    <!-- Home / Dashboard Switch -->
+    <section class="view-switcher-section">
+        <div class="container">
+            <div class="view-switcher" role="tablist" aria-label="Main sections">
+                <button id="homeTabBtn"      class="btn view-tab active" type="button" role="tab"
+                        aria-controls="homeSection"      aria-selected="true"
+                        onclick="switchMainSection('home')">Home</button>
+                <button id="dashboardTabBtn" class="btn view-tab"        type="button" role="tab"
+                        aria-controls="dashboardSection" aria-selected="false"
+                        onclick="switchMainSection('dashboard')">Dashboard</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="events-section content-section active" id="dashboardSection"
+             role="tabpanel" hidden="true">
+        <div class="container">
+            <h2 class="section-title">Admin Dashboard</h2>
+            <div class="dashboard-grid">
+                <!-- Create Event -->
+                <article class="dashboard-card admin-action-card">
+                    <h3>➕ Create Events</h3>
+                    <p class="dashboard-value">New</p>
+                    <p>Create and publish new events for the college.</p>
+                    <button class="btn btn-action" onclick="openCreateEventModal()">Create Event</button>
+                </article>
+
+                <!-- Edit Events -->
+                <article class="dashboard-card admin-action-card">
+                    <h3>✏️ Edit Events</h3>
+                    <p class="dashboard-value">Active</p>
+                    <p>Modify and manage existing events.</p>
+                    <button class="btn btn-action" onclick="openAdminListModal('edit_event')">Edit Events</button>
+                </article>
+
+                <!-- Items Reported -->
+                <article class="dashboard-card">
+                    <h3>📍 Items Reported</h3>
+                    <p class="dashboard-value">12</p>
+                    <p>Lost and found items reported by students.</p>
+                    <button class="btn btn-action" onclick="openAdminListModal('items_reported')">Enquire</button>
+                </article>
+
+                <!-- Complaints -->
+                <article class="dashboard-card">
+                    <h3>📋 Complaints</h3>
+                    <p class="dashboard-value">05 Pending</p>
+                    <p>Student complaints and issues to review.</p>
+                    <button class="btn btn-action" onclick="openAdminListModal('complaints')">View</button>
+                </article>
+
+                <!-- Feedback -->
+                <article class="dashboard-card">
+                    <h3>⭐ Feedback</h3>
+                    <p class="dashboard-value">34 Received</p>
+                    <p>Event feedback and ratings from students.</p>
+                    <button class="btn btn-action" onclick="openAdminListModal('feedback')">View</button>
+                </article>
+
+                <!-- Issue Notice -->
+                <article class="dashboard-card">
+                    <h3>🔔 Issue Notice</h3>
+                    <p class="dashboard-value">03 Active</p>
+                    <p>Important notices and announcements.</p>
+                    <button class="btn btn-action" onclick="openIssueNoticeModal()">Publish Notice</button>
+                </article>
+
+                <!-- Total Events -->
+                <article class="dashboard-card">
+                    <h3>Total Events</h3>
+                    <p class="dashboard-value">28</p>
+                    <p>Total events created this semester.</p>
+                    <button class="btn btn-action" onclick="openAdminListModal('total_events')">View</button>
+                </article>
+
+                <!-- Active Users -->
+                <article class="dashboard-card">
+                    <h3>Active Users</h3>
+                    <p class="dashboard-value">487</p>
+                    <p>Students actively using the platform.</p>
+                    <button class="btn btn-action" onclick="openAdminListModal('active_users')">View</button>
+                </article>
+
+                <!-- Edit Users -->
+                <article class="dashboard-card">
+                    <h3>Edit Users</h3>
+                    <p class="dashboard-value">487</p>
+                    <p>Edit and Manage student and staff accounts.</p>
+                    <button class="btn btn-action" onclick="openAdminListModal('edit_users')">Edit Users</button>
+                </article>
+
+                <!-- Event Request (Optional - you can keep or remove) -->
+                <article class="dashboard-card">
+                    <h3>Event Request</h3>
+                    <p class="dashboard-value">Pending</p>
+                    <p>Student event proposals, view students request.</p>
+                    <button class="btn btn-action" onclick="openAdminListModal('event_requests')">Review</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Home Section -->
+    <section class="events-section content-section active" id="homeSection" role="tabpanel">
+        <div class="container">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid-new" id="eventsGrid"></div>
+
+            <div class="home-subsection">
+                <h2 class="section-title">Recent Events</h2>
+                <div class="events-grid" id="recentEventsGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!--
+        No hardcoded #eventDetailsModal div here.
+        modal.js creates it dynamically when openModal('...event_details_modal.html', 'eventDetailsModal') is called.
+        modal.js also handles backdrop clicks and Escape key to close it via closeModal('eventDetailsModal').
+    -->
+
+    <script src="../../js/toggle_modes.js"></script>
+    <script src="../../js/modal1.js"></script>
+    <script src="../../js/admin_dashboard.js"></script>
+    <script src="../../js/both_homepage.js"></script>
+    <script src="../../js/admin_detail.js"></script>
+</body>
+</html>
